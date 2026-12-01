@@ -1,7 +1,13 @@
 import {useState} from 'react'
 import type {GuestProps} from './App'
 
-function handleChange(event){
+interface FormProps{
+    onSubmit: (data: GuestProps) => void;
+}
+
+function Form({onSubmit}: FormProps){
+
+  function handleChange(event){
     const name = event.target.name;
     const value = event.target.value;
 
@@ -11,7 +17,8 @@ function handleChange(event){
   )
 }
 
-function Form(){
+
+
 
 const [dataForm, setDataForm] = useState<GuestProps>({
     id: 0,
@@ -21,10 +28,17 @@ const [dataForm, setDataForm] = useState<GuestProps>({
     ticketType: ""
 })
 
+
+
 return(
     <>
 
-              <form onSubmit={(e)=> e.preventDefault()}>
+              <form 
+              
+              onSubmit={(e) => {
+                e.preventDefault();
+                onSubmit={dataForm}
+            }}>
 
                 <div className="mb-3">
                   <label className="form-label">

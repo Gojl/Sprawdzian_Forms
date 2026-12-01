@@ -1,5 +1,6 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './App.css'
+import {useState} from 'react'
 import GuestItem from './GuestItem'
 import Form from './Form'
 
@@ -11,7 +12,7 @@ export interface GuestProps{
   ticketType: string
 }
 
-const initialGuests: GuestProps = [
+let initialGuests: GuestProps = [
   {
     id: 1,
     name: "Anna Kowalska",
@@ -36,6 +37,11 @@ const initialGuests: GuestProps = [
 ];
 
 function App() {
+  function createGuest(data: GuestProps){
+  // initialGuests = {[...initialGuests, data]}
+    console.log(initialGuests);
+  }
+
   return (
     <>
       {/* <!-- NAVBAR --> */}
@@ -107,7 +113,7 @@ function App() {
                 Dodaj uczestnika
               </h2>
 
-        <Form />
+        <Form onSubmit={createGuest}/>
 
             </section>
           </div>
